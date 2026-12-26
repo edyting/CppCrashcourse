@@ -48,13 +48,26 @@ class Car {
         }
 };
 
+// inheritance
+
+class FlyingCar: public Car{
+    public:
+    FlyingCar(string name,
+        string color,
+        double price):Car(name,color,price){
+
+    }
+};
+
 int main(){
-    Car mycar("Ford","Brown",50000);
+    // Car mycar("Ford","Brown",50000);
 
-    Car ford("Ford", "Black", 90000);
-    ford.crashCar();
-    ford.move();
+    // Car ford("Ford", "Black", 90000);
+    // ford.crashCar();
+    // ford.move();
 
+    FlyingCar SkyFury("Sky Furry", "Black", 10000);
+    SkyFury.getInfo();
     // mycar.name = "Benz";
     // mycar.color = "Brown";
     // mycar.price = 600000.00;
@@ -63,5 +76,5 @@ int main(){
     // cout << "Color: " << mycar.color << endl;
     // cout << "Price: " << mycar.price<<" $"<< endl;
 
-    mycar.getInfo();
+    // mycar.getInfo();
 }
