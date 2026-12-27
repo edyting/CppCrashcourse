@@ -4,11 +4,14 @@ using namespace std;
 class Car {
     // theseoptions are private by default hence we make them public
     private:  
-        string name;
+      
         string color;
         double price;
-        bool IsBroken;
+        
 
+    protected:
+      string name;
+      bool IsBroken;
     public:
         // constructor
         Car(string name,
@@ -57,16 +60,41 @@ class FlyingCar: public Car{
         double price):Car(name,color,price){
 
     }
+
+       void move(){
+            if(IsBroken){
+                cout << name << " is broken and can't move." << endl;
+            }else{
+                cout << name << " is flying." << endl;
+            }
+        }
+};
+
+class UnderwaterCar: public Car{
+    public:
+    UnderwaterCar(string name,
+        string color,
+        double price):Car(name,color,price){
+
+    }
+
+       void move(){
+            if(IsBroken){
+                cout << name << " is broken and can't move." << endl;
+            }else{
+                cout << name << " is diving." << endl;
+            }
+        }
 };
 
 int main(){
-    // Car mycar("Ford","Brown",50000);
+    Car mycar("Ford","Brown",50000);
 
     // Car ford("Ford", "Black", 90000);
     // ford.crashCar();
     // ford.move();
 
-    FlyingCar SkyFury("Sky Furry", "Black", 10000);
+    FlyingCar SkyFury("Sky Fury", "Black", 10000);
     SkyFury.getInfo();
     // mycar.name = "Benz";
     // mycar.color = "Brown";
@@ -77,4 +105,10 @@ int main(){
     // cout << "Price: " << mycar.price<<" $"<< endl;
 
     // mycar.getInfo();
+
+    UnderwaterCar seaford("seaFord","Blue",90000);
+
+    mycar.move();
+    SkyFury.move();
+    seaford.move();
 }
